@@ -1,0 +1,11 @@
+{
+  "//": "声明产物：lib/types/**/*.d.ts（类型面）。JS 产物由 tsdown 出（host ESM + client CJS 浏览器 bundle），类型检查门是 tsconfig.json 的 tsc --noEmit。",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "lib/types"
+  },
+  "include": ["src"]
+}

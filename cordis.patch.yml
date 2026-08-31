@@ -1,0 +1,14 @@
+# dsh-plugin-palette-board bundle patch
+#
+# `dsh.bundle.patch` 层：当本包出现在 profile 的 `dsh.profile.bundles` 里
+# （`dsh plugin --profile web add <本目录>` 或手工编辑 profile package.json
+# 后 pnpm install），宿主会把这里的 insert 行合并进 cordis 插件栈——
+# 与 dsh-better-sidebar 的发布通道同一约定，无需改 profile 自己的
+# cordis.patch.yml。
+#
+# 手动通道：把下面同一行写进 profile 的 cordis.patch.yml 也可以，但两种
+# 通道不要同时用，避免重复挂载（同 id 手工行 + bundle 行会在 loader 处
+# 报重复条目）。
+- insert:
+    - id: palette-board
+      name: 'dsh-plugin-palette-board'

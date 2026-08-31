@@ -1,0 +1,25 @@
+# 依赖（lockfile 已提交，pnpm install 可完整还原）
+node_modules/
+
+# macOS / 编辑器
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# 日志与环境
+*.log
+.env
+.env.*
+
+# 测试与缓存
+coverage/
+*.tsbuildinfo
+
+# 内部架构决策记录（ADR）：仅本地开发笔记，不随公开发布。
+# 相关决策的结论已内联在 README 与源码注释里。
+docs/
+
+# 注意：lib/ 是构建产物但**有意提交**（profile 以 link: 方式直接消费本包，
+# 消费者克隆即用、无需构建；改动 src 后须 pnpm build 并提交 lib）。src/ 改动
+# 而 lib/ 未跟进的提交不予合入。
