@@ -22,8 +22,8 @@ export type { PaletteAccentColor, PaletteHubService, PaletteHubState, PaletteIte
 /** cordis 行的插件名（bundle 通道组合键 = package.json name）。 */
 export const name = 'dsh-plugin-palette-board'
 
-/** 依赖的宿主服务：webserver（路由）+ web runtime（信任名单）。 */
-export const inject = ['webServer', 'webRuntime']
+/** DSH 0.2 不再提供 webRuntime，不能将其列为启动依赖。 */
+export const inject = ['webServer']
 
 /** 结构性最小镜像（node 的 IncomingMessage/ServerResponse 子集，无 Node 类型依赖）。 */
 export interface HostHttpRequest {
@@ -52,14 +52,14 @@ export interface HostWebRuntime {
 
 export interface HostContext extends CordisContext {
   webServer: HostWebServer
-  webRuntime: HostWebRuntime
+  webRuntime?: HostWebRuntime
 }
 
 /** 信任围栏：Host 头为回环地址，或在 web runtime 的信任名单内。 */
 function isTrustedRequest(req: HostHttpRequest, trustedHosts: readonly string[]): boolean {
-  const raw = (req.headers?.host ?? '').split(',')[0]?.trim() ?? ''
-  const hostname = raw.split(':')[0]?.toLowerCase() ?? ''
-  if (hostname === '127.0.0.1' || hostname === 'localhost' || hostname === '::1' || hostname === '[::1]') {
+  const hostname = /^(\[::1\]|[a-z0-9.-]+)(?::\d+)?$/i.exec(req.headers?.host ?? '')?.[1]?.toLowerCase()
+  if (!hostname) return false
+  if (hostname === '127.0.0.1' || hostname === 'localhost' || hostname === '[::1]') {
     return true
   }
   return trustedHosts.includes(hostname)
@@ -105,7 +105,8 @@ export function apply(ctx: HostContext): void {
         path: '/palette-board/api/entries',
         handler: async (req, res) => {
           // 写路由带与 /api 网关同源的信任围栏：回环 Host 或运行时信任名单。
-          if (!isTrustedRequest(req, ctx.webRuntime.trustedHosts)) {
+          const runtime = ctx.get('webRuntime') as HostWebRuntime | undefined
+          if (!isTrustedRequest(req, runtime?.trustedHosts ?? [])) {
             res.writeHead(403, { 'content-type': 'application/json; charset=utf-8' })
             res.end(JSON.stringify({ ok: false, error: { code: 'forbidden', message: 'forbidden' } }))
             return

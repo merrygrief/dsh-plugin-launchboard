@@ -82,7 +82,13 @@ Launchboard 基于 zhm20001 的 [dsh-plugin-palette-board](https://github.com/zh
 - **Node.js** >= `20`
 - **dsh web** >= `0.1.2-alpha.1`（新版宿主，见「架构备注 · 版本基线」）
 
-### 2. 克隆并挂载
+### 2. 从 GitHub 安装与检查更新
+
+在本仓库运行 `npm run check:update`（需要 Git，无需安装开发依赖）。脚本只读检查 DSH 当前 profile（默认 `web`，可通过 `DSH_HOME`、`DSH_PROFILE` 指定）与 GitHub `main` 的提交号，不依赖版本号。首次安装或有变化时，核对差异后把输出的 `codeload.github.com` 地址粘贴到 DSH 插件管理的安装框。每次安装固定到该提交，不会自动跟随分支。发布时请一并提交构建好的 `lib/`。
+
+DSH 0.2 未提供 `webRuntime` 时，目录 API 仅接受回环 Host。使用反向代理时请注意此限制。
+
+#### 本地开发：克隆并挂载（与上面的安装方式二选一）
 
 ```bash
 # 1. 克隆。lib/ 构建产物随仓库提交、运行时零依赖——克隆即可挂载，

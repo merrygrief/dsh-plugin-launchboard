@@ -17,7 +17,7 @@ import type { Context as CordisContext } from '@deepseek-ai/cordis';
 export type { PaletteAccentColor, PaletteHubService, PaletteHubState, PaletteItem } from './types.ts';
 /** cordis 行的插件名（bundle 通道组合键 = package.json name）。 */
 export declare const name = "dsh-plugin-palette-board";
-/** 依赖的宿主服务：webserver（路由）+ web runtime（信任名单）。 */
+/** DSH 0.2 不再提供 webRuntime，不能将其列为启动依赖。 */
 export declare const inject: string[];
 /** 结构性最小镜像（node 的 IncomingMessage/ServerResponse 子集，无 Node 类型依赖）。 */
 export interface HostHttpRequest {
@@ -44,7 +44,7 @@ export interface HostWebRuntime {
 }
 export interface HostContext extends CordisContext {
     webServer: HostWebServer;
-    webRuntime: HostWebRuntime;
+    webRuntime?: HostWebRuntime;
 }
 /** 插件挂载：注册指南页与卡片目录 API 路由。 */
 export declare function apply(ctx: HostContext): void;
