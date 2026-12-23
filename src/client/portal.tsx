@@ -4,13 +4,12 @@
  * 并挂自己的 React root（slot 体系管不到覆盖层）。附带的
  * MutationObserver 守卫在页面壳重组 body 时把宿主重新接回。
  */
-import { Component, Fragment, createElement } from 'react'
+import { Component, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import type { PaletteHubService } from '../types.ts'
 import type { CatalogSyncState } from './catalog.ts'
 import type { PaletteLayoutOverrides } from './layout.ts'
 import type { ScanCandidate } from './scan.ts'
-import { FloatingOrb } from './FloatingOrb.tsx'
 import { PaletteBoard } from './PaletteBoard.tsx'
 import css from './palette.module.css'
 
@@ -70,17 +69,12 @@ export function mountPalettePortal(
       createElement(
         PortalBoundary,
         null,
-        createElement(
-          Fragment,
-          null,
-          createElement(FloatingOrb, { store }),
-          createElement(PaletteBoard, {
-            store,
-            ...(sync !== undefined ? { sync } : {}),
-            ...(layout !== undefined ? { layout } : {}),
-            ...(discoverFooterEntries !== undefined ? { discoverFooterEntries } : {}),
-          }),
-        ),
+        createElement(PaletteBoard, {
+          store,
+          ...(sync !== undefined ? { sync } : {}),
+          ...(layout !== undefined ? { layout } : {}),
+          ...(discoverFooterEntries !== undefined ? { discoverFooterEntries } : {}),
+        }),
       ),
     )
     // 页面壳（桌面包装层、SPA 导航）若把宿主从 body 摘除，重新接回。

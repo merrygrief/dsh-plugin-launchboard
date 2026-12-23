@@ -185,8 +185,8 @@ export const GUIDE_HTML = `<!doctype html>
 
   <section>
     <h2><span class="zh">这是什么</span><span class="en">What is this</span></h2>
-    <p class="zh">2D Palette Board 是一个 Raycast / Launchpad 风格的悬浮应用网格，按 <span class="kbd">⌘K</span> / <span class="kbd">Alt+Space</span> 或右下角浮动球唤出。任何 dsh <b>client 半</b>插件都可以把一个快捷入口注册进来——用户搜索、分类过滤、点击或回车执行。</p>
-    <p class="en">2D Palette Board is a Raycast / Launchpad style floating application grid, summoned with <span class="kbd">⌘K</span> / <span class="kbd">Alt+Space</span> or the floating orb at the bottom-right. Any dsh <b>client-half</b> plugin can register a quick entry into it — users search, filter by category, and launch with a click or Enter.</p>
+    <p class="zh">2D Palette Board 是一个 Raycast / Launchpad 风格的悬浮应用网格，按 <span class="kbd">⌘K</span> / <span class="kbd">Alt+Space</span> 或侧栏调色盘入口唤出。任何 dsh <b>client 半</b>插件都可以把一个快捷入口注册进来——用户搜索、分类过滤、点击或回车执行。</p>
+    <p class="en">2D Palette Board is a Raycast / Launchpad style floating application grid, summoned with <span class="kbd">⌘K</span> / <span class="kbd">Alt+Space</span> or the sidebar palette button. Any dsh <b>client-half</b> plugin can register a quick entry into it — users search, filter by category, and launch with a click or Enter.</p>
     <p class="zh">注册面是一个浏览器侧的 cordis 服务：<code class="inline">ctx.paletteHub</code>。与 <code class="inline">dsh-better-sidebar</code> 的 <code class="inline">ctx.betterSidebar</code> 同一纪律——<b>host 半没有这个服务</b>，注册代码必须写在你插件的 client 半。</p>
     <p class="en">The registry is a browser-side cordis service: <code class="inline">ctx.paletteHub</code>. Same discipline as <code class="inline">dsh-better-sidebar</code>'s <code class="inline">ctx.betterSidebar</code> — the <b>host half has no such service</b>; write your registration in your plugin's client half.</p>
     <p class="zh">调色盘的<b>目录不播种</b>——文件里的一切都出自用户之手（弹窗注册 / 扫描收编 / 手工编辑），palette 不预知任何插件。侧栏 footer 动作区（其他插件的 footer 入口注册的地方）可以用面板上的「扫描」按钮发现并一键收编（生成点击即触发它的卡片）；你对自己插件的置顶 / 调序也会以布局记录固化进文件。本页讲的是更丰富的接入方式（自定义图标 / 分类 / 动作）。</p>
@@ -259,8 +259,8 @@ export const GUIDE_HTML = `<!doctype html>
 
   <section>
     <h2><span class="zh">验证</span><span class="en">Verify</span></h2>
-    <p class="zh">保存后浏览器硬刷新（client 半改动走 dsh HMR，通常无需重启 <code class="inline">dsh web</code>），按 <span class="kbd">⌘K</span> 或点右下角浮动球唤出调色盘，你的入口应已出现在网格中；也可以在分类 pill 里按你的 category 过滤确认。</p>
-    <p class="en">Hard-refresh the browser (client-half changes ride dsh HMR — usually no <code class="inline">dsh web</code> restart needed), press <span class="kbd">⌘K</span> or click the bottom-right floating orb, and your entry should appear in the grid; filter by your category pill to confirm.</p>
+    <p class="zh">保存后浏览器硬刷新（client 半改动走 dsh HMR，通常无需重启 <code class="inline">dsh web</code>），按 <span class="kbd">⌘K</span> 或点侧栏调色盘入口唤出调色盘，你的入口应已出现在网格中；也可以在分类 pill 里按你的 category 过滤确认。</p>
+    <p class="en">Hard-refresh the browser (client-half changes ride dsh HMR — usually no <code class="inline">dsh web</code> restart needed), press <span class="kbd">⌘K</span> or click the sidebar palette button, and your entry should appear in the grid; filter by your category pill to confirm.</p>
   </section>
 
   <footer>dsh-plugin-palette-board · built for dsh 0.1.2-alpha.1 · <span class="zh">指南页由 host 半静态路由提供</span><span class="en">served by the host half as a static route</span></footer>

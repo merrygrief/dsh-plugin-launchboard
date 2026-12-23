@@ -55,7 +55,6 @@ Two themes — `fresh` (paper, default) and `glass` (dark glassmorphism) — swi
 | :--- | :--- | :--- |
 | `sidebar.footer.action` | Sidebar footer action area | Persistent palette summon button (circular icon when the rail is collapsed) |
 | `document.body` portal | Full-screen overlay | The palette panel (search / categories / grid / register / scan) |
-| Floating orb (bottom-right) | Persistent meta entry | Draggable, position remembered, auto-hides while the panel is open |
 | Host static route `/palette-board/guide` | New tab | Built-in integration guide (bilingual) |
 
 ---
@@ -105,7 +104,7 @@ The bundle channel automatically merges this package's `cordis.patch.yml` insert
 
 ### 3. First use
 
-Summon the palette in the browser with `⌘K` / `Ctrl+K` / `Alt+Space` (the palette entry above the sidebar settings button, or the bottom-right floating orb, work too). The catalog starts empty — hand-write cards via **Register**, adopt sidebar entries via **Scan**, or let third-party plugins check in through `ctx.paletteHub` (see "Third-party plugin integration").
+Summon the palette in the browser with `⌘K` / `Ctrl+K` / `Alt+Space` (the palette entry above the sidebar settings button works too). The catalog starts empty — hand-write cards via **Register**, adopt sidebar entries via **Scan**, or let third-party plugins check in through `ctx.paletteHub` (see "Third-party plugin integration").
 
 ---
 
@@ -114,7 +113,7 @@ Summon the palette in the browser with `⌘K` / `Ctrl+K` / `Alt+Space` (the pale
 | Kind | Location | Notes |
 | :--- | :--- | :--- |
 | Card catalog (single source of truth) | `~/.dsh/storages/palette-board.json` | Two sections `{ entries, layout }`: entries are hand-written cards, layout holds plugin-card layout records |
-| Theme / size / orb position | Browser localStorage | Pure UI preferences, never in the catalog file |
+| Theme / size | Browser localStorage | Pure UI preferences, never in the catalog file |
 
 > 💡 The catalog can be hand-edited or backed up directly; when corrupted, the host backs it up as `.bak` and resets to an empty catalog. Legacy v1.6–v1.7 plain-array files migrate automatically. Writes go only through the loopback same-origin entries API with a Host fence.
 

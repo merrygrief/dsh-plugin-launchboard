@@ -55,7 +55,6 @@ Launchboard 基于 zhm20001 的 [dsh-plugin-palette-board](https://github.com/zh
 | :--- | :--- | :--- |
 | `sidebar.footer.action` | 侧边栏底部操作区 | 调色盘常驻唤出按钮（rail 收起态为圆形图标） |
 | `document.body` portal | 全屏覆盖层 | 调色盘主面板（搜索 / 分类 / 网格 / 注册 / 扫描） |
-| 右下角浮动球 | 常驻 meta 入口 | 可拖拽换位、位置记忆、面板打开时自动隐藏 |
 | host 静态路由 `/palette-board/guide` | 新标签页 | 内置接入指南（双语） |
 
 ---
@@ -109,7 +108,7 @@ bundle 通道会自动合并本包 `cordis.patch.yml` 的 insert 行，无需改
 
 ### 3. 首次使用
 
-浏览器里 `⌘K` / `Ctrl+K` / `Alt+Space` 唤出调色盘（侧栏设置按钮上方的调色盘入口、右下角浮动球同样可以）。目录一开始是空的——用面板上的「注册」手写卡片、点「扫描」收编侧栏入口，或让第三方插件经 `ctx.paletteHub` 入驻（见下文「第三方插件接入」）。
+浏览器里 `⌘K` / `Ctrl+K` / `Alt+Space` 唤出调色盘（侧栏设置按钮上方的调色盘入口同样可以）。目录一开始是空的——用面板上的「注册」手写卡片、点「扫描」收编侧栏入口，或让第三方插件经 `ctx.paletteHub` 入驻（见下文「第三方插件接入」）。
 
 ---
 
@@ -118,7 +117,7 @@ bundle 通道会自动合并本包 `cordis.patch.yml` 的 insert 行，无需改
 | 类别 | 存储位置 | 说明 |
 | :--- | :--- | :--- |
 | 卡片目录（唯一真源） | `~/.dsh/storages/palette-board.json` | `{ entries, layout }` 双段：entries 为用户手写卡片，layout 为插件卡片布局记录 |
-| 主题 / 尺寸 / 浮动球位置 | 浏览器 localStorage | 纯 UI 偏好，不入目录文件 |
+| 主题 / 尺寸 | 浏览器 localStorage | 纯 UI 偏好，不入目录文件 |
 
 > 💡 目录可直接手工编辑或备份；损坏时 host 先备份 `.bak` 再重置为空目录，v1.6–v1.7 纯数组旧格式自动迁移。写入仅经回环 same-origin 的 entries API，带 Host 围栏。
 

@@ -75,7 +75,7 @@ async function readBody(req: HostHttpRequest): Promise<string> {
 
 /** 插件挂载：注册指南页与卡片目录 API 路由。 */
 export function apply(ctx: HostContext): void {
-  ctx.logger.info('[dsh-plugin-palette-board] host half mounted (guide: /palette-board/guide; entries api: /palette-board/api/entries); UI runs in the client half (⌘K / floating orb)')
+  ctx.logger.info('[dsh-plugin-palette-board] host half mounted (guide: /palette-board/guide; entries api: /palette-board/api/entries); UI runs in the client half (⌘K / Ctrl+K / Alt+Space)')
 
   ctx.effect(
     () =>
