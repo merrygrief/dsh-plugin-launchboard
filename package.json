@@ -7,12 +7,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhm20001/dsh-plugin-palette-board.git"
+    "url": "git+https://github.com/merrygrief/dsh-plugin-launchboard.git"
   },
   "bugs": {
-    "url": "https://github.com/zhm20001/dsh-plugin-palette-board/issues"
+    "url": "https://github.com/merrygrief/dsh-plugin-launchboard/issues"
   },
-  "homepage": "https://github.com/zhm20001/dsh-plugin-palette-board#readme",
+  "homepage": "https://github.com/merrygrief/dsh-plugin-launchboard#readme",
   "keywords": [
     "dsh",
     "deepseek-harness",

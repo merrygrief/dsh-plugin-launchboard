@@ -1,6 +1,6 @@
-# dsh-plugin-palette-board
+# dsh-plugin-launchboard
 
-> Raycast / Launchpad 风格的 2D 应用调色盘：⌘K 一键唤出的全键盘悬浮应用网格，DeepSeek Harness (dsh) web 控制台插件。
+> Launchboard 是 DeepSeek Harness Web 控制台的应用启动器。按 `⌘K` 或 `Ctrl+K`，即可搜索并打开插件页面。
 
 [![dsh Version](https://img.shields.io/badge/dsh-%E2%89%A50.1.2--alpha.1-4D6BFE)](https://www.npmjs.com/package/@deepseek-ai/cordis)
 [![Node Version](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js)](https://nodejs.org/)
@@ -13,7 +13,9 @@
 
 ## 📖 简介
 
-`dsh-plugin-palette-board` 为 DSH (DeepSeek Harness) web 控制台带来一块 **2D 调色盘应用板**：`⌘K` / `Ctrl+K` / `Alt+Space` 唤出玻璃拟态悬浮面板，即时搜索、分类过滤、全键盘导航，把散落在侧栏与浏览器里的插件页面收进一张可自定义的卡片网格。
+Launchboard 基于 zhm20001 的 [dsh-plugin-palette-board](https://github.com/zhm20001/dsh-plugin-palette-board) v1.9.1 独立开发，沿用 [MIT 许可证](LICENSE)。
+
+按 `⌘K`、`Ctrl+K` 或 `Alt+Space` 打开悬浮面板。你可以把侧栏入口和常用网页整理成卡片，按分类筛选，也可以全程用键盘搜索、选择并打开卡片。
 
 卡片目录固化在本地 JSON 文件（`~/.dsh/storages/palette-board.json`），不播种、不预知任何插件——用面板上的「注册」手写卡片、点「扫描」一键收编侧栏入口，或让第三方插件经 `ctx.paletteHub` 服务入驻。调色盘服务面向所有 client 插件开放，软依赖接入、一行注册。
 
@@ -85,11 +87,12 @@
 ```bash
 # 1. 克隆。lib/ 构建产物随仓库提交、运行时零依赖——克隆即可挂载，
 #    普通使用者不需要 install / build；仅当你改动 src/ 时才需要：
-git clone https://github.com/zhm20001/dsh-plugin-palette-board.git
-cd dsh-plugin-palette-board
+# 仓库名为 dsh-plugin-launchboard，安装和导入仍使用包名 dsh-plugin-palette-board。
+git clone https://github.com/merrygrief/dsh-plugin-launchboard.git
+cd dsh-plugin-launchboard
 
 # 2. 挂载进 dsh web profile：profile package.json 的 dependencies 加
-#    "dsh-plugin-palette-board": "link:/path/to/dsh-plugin-palette-board"
+#    "dsh-plugin-palette-board": "link:/path/to/dsh-plugin-launchboard"
 #    并把 "dsh-plugin-palette-board" 加入 dsh.profile.bundles 数组，然后：
 cd ~/.dsh/profiles/web && pnpm install
 
@@ -179,7 +182,7 @@ pnpm watch       # 监听构建（配合 dsh 宿主 client HMR）
 > ⚠️ 改动 `src/` 后记得 `pnpm build` 并把 `lib/` 产物一并提交——仓库以 lib/ 产物直接分发。
 
 ```text
-dsh-plugin-palette-board/
+dsh-plugin-launchboard/
 ├── package.json               # dsh.client 声明 + exports["./client"] + dsh.bundle.patch
 ├── cordis.patch.yml           # bundle patch：insert 挂载行（id: palette-board）
 ├── src/

@@ -1,6 +1,6 @@
-# dsh-plugin-palette-board
+# dsh-plugin-launchboard
 
-> A Raycast / Launchpad-style 2D palette board: a fully keyboard-driven floating app grid summoned by ⌘K, for the DeepSeek Harness (dsh) web console.
+> Launchboard is an app launcher for the DeepSeek Harness web console. Press `⌘K` or `Ctrl+K` to find and open plugin pages.
 
 [![dsh Version](https://img.shields.io/badge/dsh-%E2%89%A50.1.2--alpha.1-4D6BFE)](https://www.npmjs.com/package/@deepseek-ai/cordis)
 [![Node Version](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js)](https://nodejs.org/)
@@ -13,7 +13,9 @@
 
 ## 📖 Introduction
 
-`dsh-plugin-palette-board` brings a **2D palette board** to the DSH (DeepSeek Harness) web console: summon a glassmorphic floating panel with `⌘K` / `Ctrl+K` / `Alt+Space`, with instant search, category filters, and full keyboard navigation — gathering the plugin pages scattered across your sidebar and browser into one customizable card grid.
+Launchboard is an independently maintained fork of [dsh-plugin-palette-board](https://github.com/zhm20001/dsh-plugin-palette-board) v1.9.1 by zhm20001. It retains the [MIT License](LICENSE).
+
+Press `⌘K`, `Ctrl+K`, or `Alt+Space` to open the floating panel. Organize sidebar entries and frequently used pages into cards, filter by category, or use the keyboard to search, select, and open a card.
 
 The card catalog is persisted as a local JSON file (`~/.dsh/storages/palette-board.json`), with no seeding and no built-in assumptions about any plugin — hand-write cards via the in-panel **Register** dialog, one-click adopt sidebar entries via **Scan**, or let third-party plugins check in through the `ctx.paletteHub` service. The palette service is open to every client plugin: soft-dependency integration, one-line registration.
 
@@ -85,11 +87,12 @@ Two themes — `fresh` (paper, default) and `glass` (dark glassmorphism) — swi
 ```bash
 # 1. Clone. lib/ build artifacts are committed with zero runtime dependencies —
 #    mount right after cloning; no install / build needed unless you change src/:
-git clone https://github.com/zhm20001/dsh-plugin-palette-board.git
-cd dsh-plugin-palette-board
+# The repository is dsh-plugin-launchboard. Install and import it as dsh-plugin-palette-board.
+git clone https://github.com/merrygrief/dsh-plugin-launchboard.git
+cd dsh-plugin-launchboard
 
 # 2. Mount into your dsh web profile: add
-#    "dsh-plugin-palette-board": "link:/path/to/dsh-plugin-palette-board"
+#    "dsh-plugin-palette-board": "link:/path/to/dsh-plugin-launchboard"
 #    to the profile package.json dependencies, add "dsh-plugin-palette-board"
 #    to the dsh.profile.bundles array, then:
 cd ~/.dsh/profiles/web && pnpm install
@@ -181,7 +184,7 @@ pnpm watch       # watch build (pairs with the dsh host client HMR)
 > ⚠️ After changing `src/`, remember to `pnpm build` and commit the `lib/` artifacts together — the repo distributes via the committed lib/ output.
 
 ```text
-dsh-plugin-palette-board/
+dsh-plugin-launchboard/
 ├── package.json               # dsh.client declaration + exports["./client"] + dsh.bundle.patch
 ├── cordis.patch.yml           # bundle patch: insert mount line (id: palette-board)
 ├── src/
