@@ -7,7 +7,7 @@
  * 1. 创建 PaletteHubStore（每激活一个实例）并以 `paletteHub` 服务发布
  *    ——任何 client 插件 `inject = ['paletteHub']` 后即可
  *    `ctx.paletteHub.register(…)` 把入口挂上调色盘；
- * 2. 注册全局快捷键（⌘K / Ctrl+K / Alt+Space 唤出，Esc 关闭）；
+ * 2. 注册全局快捷键（⌘K / Ctrl+K 唤出，Esc 关闭）；
  * 3. 向 document.body 挂载调色盘 portal（全屏悬浮层，不进 shell 布局）；
  * 4. 向侧栏 `sidebar.footer.action` slot 注册可见入口（设置按钮上方，
  *    rail 收起态为圆形图标）。

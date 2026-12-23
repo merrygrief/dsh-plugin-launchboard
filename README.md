@@ -15,7 +15,7 @@
 
 Launchboard 基于 zhm20001 的 [dsh-plugin-palette-board](https://github.com/zhm20001/dsh-plugin-palette-board) v1.9.1 独立开发，沿用 [MIT 许可证](LICENSE)。
 
-按 `⌘K`、`Ctrl+K` 或 `Alt+Space` 打开悬浮面板。你可以把侧栏入口和常用网页整理成卡片，按分类筛选，也可以全程用键盘搜索、选择并打开卡片。
+按 `⌘K` 或 `Ctrl+K` 打开悬浮面板。你可以把侧栏入口和常用网页整理成卡片，按分类筛选，也可以全程用键盘搜索、选择并打开卡片。
 
 卡片目录固化在本地 JSON 文件（`~/.dsh/storages/palette-board.json`），不播种、不预知任何插件——用面板上的「注册」手写卡片、点「扫描」一键收编侧栏入口，或让第三方插件经 `ctx.paletteHub` 服务入驻。调色盘服务面向所有 client 插件开放，软依赖接入、一行注册。
 
@@ -61,7 +61,7 @@ Launchboard 基于 zhm20001 的 [dsh-plugin-palette-board](https://github.com/zh
 
 ## ✨ 核心特性
 
-- ⌨️ **全键盘交互**：`⌘K` / `Ctrl+K` / `Alt+Space` 唤出，`Esc` 关闭，`↓` 进入网格，方向键 / `Home` / `End` 在卡片间移动（roving tabindex），回车执行；IME 组合期间不抢键。
+- ⌨️ **全键盘交互**：`⌘K` / `Ctrl+K` 唤出，`Esc` 关闭，`↓` 进入网格，方向键 / `Home` / `End` 在卡片间移动（roving tabindex），回车执行；IME 组合期间不抢键。
 - 🗂️ **目录固化本地 JSON**：`~/.dsh/storages/palette-board.json` 双段结构（`entries` 用户手写卡片 + `layout` 插件卡片布局），编辑 / 删除 / 新增 / 置顶 / 调序实时回写，刷新重启原样恢复，可直接手工编辑或备份。
 - 🛡️ **故障告警三分列**：PUT 回写失败、启动读取失败（文件不动，绝不覆盖没读到过的文件）、超上限拒收（200 卡 / 256KB，宿主存储层裁定并映射 HTTP 413）——状态条分列提示，删减卡片后自动恢复。
 - 🔌 **paletteHub 服务化插拔**：client 半以 cordis 服务发布 `ctx.paletteHub`，其他插件软依赖接入、一行注册卡片；palette-board 停用时各方安然无恙。
@@ -108,7 +108,7 @@ bundle 通道会自动合并本包 `cordis.patch.yml` 的 insert 行，无需改
 
 ### 3. 首次使用
 
-浏览器里 `⌘K` / `Ctrl+K` / `Alt+Space` 唤出调色盘（侧栏设置按钮上方的调色盘入口同样可以）。目录一开始是空的——用面板上的「注册」手写卡片、点「扫描」收编侧栏入口，或让第三方插件经 `ctx.paletteHub` 入驻（见下文「第三方插件接入」）。
+浏览器里 `⌘K` / `Ctrl+K` 唤出调色盘（侧栏设置按钮上方的调色盘入口同样可以）。目录一开始是空的——用面板上的「注册」手写卡片、点「扫描」收编侧栏入口，或让第三方插件经 `ctx.paletteHub` 入驻（见下文「第三方插件接入」）。
 
 ---
 
@@ -166,7 +166,6 @@ export function apply(ctx: Context): void {
 | 按键 | 行为 |
 | :--- | :--- |
 | `⌘K` / `Ctrl+K` | 唤出 / 收起调色盘 |
-| `Alt+Space` | 唤出 / 收起调色盘 |
 | `Esc` | 关闭（IME 组合期间与可编辑元素内不抢；弹窗内由弹窗自监听关闭） |
 | `↓`（搜索框） | 进入卡片网格 |
 | `↑` `↓` `←` `→` / `Home` / `End` | 网格内移动焦点（首行再 `↑` 回搜索框） |

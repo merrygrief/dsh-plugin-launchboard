@@ -15,7 +15,7 @@
 
 Launchboard is an independently maintained fork of [dsh-plugin-palette-board](https://github.com/zhm20001/dsh-plugin-palette-board) v1.9.1 by zhm20001. It retains the [MIT License](LICENSE).
 
-Press `⌘K`, `Ctrl+K`, or `Alt+Space` to open the floating panel. Organize sidebar entries and frequently used pages into cards, filter by category, or use the keyboard to search, select, and open a card.
+Press `⌘K` or `Ctrl+K` to open the floating panel. Organize sidebar entries and frequently used pages into cards, filter by category, or use the keyboard to search, select, and open a card.
 
 The card catalog is persisted as a local JSON file (`~/.dsh/storages/palette-board.json`), with no seeding and no built-in assumptions about any plugin — hand-write cards via the in-panel **Register** dialog, one-click adopt sidebar entries via **Scan**, or let third-party plugins check in through the `ctx.paletteHub` service. The palette service is open to every client plugin: soft-dependency integration, one-line registration.
 
@@ -61,7 +61,7 @@ Two themes — `fresh` (paper, default) and `glass` (dark glassmorphism) — swi
 
 ## ✨ Key Features
 
-- ⌨️ **Full keyboard interaction**: `⌘K` / `Ctrl+K` / `Alt+Space` to summon, `Esc` to close, `↓` to enter the grid, arrows / `Home` / `End` to move between cards (roving tabindex), `Enter` to launch; never steals keys during IME composition.
+- ⌨️ **Full keyboard interaction**: `⌘K` / `Ctrl+K` to summon, `Esc` to close, `↓` to enter the grid, arrows / `Home` / `End` to move between cards (roving tabindex), `Enter` to launch; never steals keys during IME composition.
 - 🗂️ **Catalog persisted as local JSON**: `~/.dsh/storages/palette-board.json` with a two-section structure (`entries` for hand-written cards + `layout` for plugin-card layout records); edits / deletions / additions / pins / reorders write back in real time, survive refresh and restart, and the file can be hand-edited or backed up directly.
 - 🛡️ **Three-way failure alerts**: PUT write-back failure, load failure at startup (file left untouched — a file that was never read is never overwritten), and limit rejection (200 cards / 256 KB, adjudicated by the host storage layer and mapped to HTTP 413) — reported separately in the status bar; sync resumes automatically after trimming cards.
 - 🔌 **paletteHub as a pluggable service**: the client half publishes `ctx.paletteHub` as a cordis service; other plugins integrate via soft dependency and register cards in one line — everyone stays healthy when palette-board is disabled.
@@ -104,7 +104,7 @@ The bundle channel automatically merges this package's `cordis.patch.yml` insert
 
 ### 3. First use
 
-Summon the palette in the browser with `⌘K` / `Ctrl+K` / `Alt+Space` (the palette entry above the sidebar settings button works too). The catalog starts empty — hand-write cards via **Register**, adopt sidebar entries via **Scan**, or let third-party plugins check in through `ctx.paletteHub` (see "Third-party plugin integration").
+Summon the palette in the browser with `⌘K` / `Ctrl+K` (the palette entry above the sidebar settings button works too). The catalog starts empty — hand-write cards via **Register**, adopt sidebar entries via **Scan**, or let third-party plugins check in through `ctx.paletteHub` (see "Third-party plugin integration").
 
 ---
 
@@ -162,7 +162,6 @@ See [`examples/demo-plugin.tsx`](examples/demo-plugin.tsx) for a complete exampl
 | Key | Action |
 | :--- | :--- |
 | `⌘K` / `Ctrl+K` | Summon / dismiss the palette |
-| `Alt+Space` | Summon / dismiss the palette |
 | `Esc` | Close (never stolen during IME composition or inside editable elements; modals listen on their own) |
 | `↓` (in search box) | Enter the card grid |
 | `↑` `↓` `←` `→` / `Home` / `End` | Move focus in the grid (`↑` on the first row returns to the search box) |

@@ -1,5 +1,5 @@
 /**
- * 全局快捷键：⌘K / Ctrl+K 与 Alt+Space 唤出/收起调色盘，Esc 关闭。
+ * 全局快捷键：⌘K / Ctrl+K 唤出/收起调色盘，Esc 关闭。
  * 独立于 store（store 保持纯状态容器）；disposer 随 client fiber 卸载，
  * HMR / 插件禁用时自动摘除监听。
  */
@@ -16,9 +16,7 @@ export function registerShortcuts(store: PaletteHubService): () => void {
     // IME 组合期间的按键属于输入法，绝不拦截（中文搜索是高频路径）。
     if (event.isComposing) return
 
-    const isToggleChord =
-      ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')
-      || (event.altKey && event.code === 'Space')
+    const isToggleChord = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'
     if (isToggleChord) {
       // 唤出 chord 全局拦截；按住重复（e.repeat）只在已打开时忽略，避免抖动。
       if (event.repeat && store.isOpen()) return
