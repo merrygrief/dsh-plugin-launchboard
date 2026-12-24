@@ -136,6 +136,13 @@ export function PaletteBoard({ store, sync, layout, discoverFooterEntries }: Pal
   const syncWarning = syncWarningText(syncState.failed)
   const locale = useLocale()
   const theme = useTheme()
+  const [tone, setTone] = useState(() => {
+    try {
+      const saved = localStorage.getItem('paletteBoardTone')
+      if (saved === 'mist' || saved === 'sage' || saved === 'sand') return saved
+    } catch { /* Storage may be unavailable. */ }
+    return 'neutral'
+  })
   const size = useSize()
   const [isRegisterOpen, setIsRegisterOpen] = useState(false)
   const [editingItem, setEditingItem] = useState<PaletteItem | null>(null)
@@ -358,6 +365,13 @@ export function PaletteBoard({ store, sync, layout, discoverFooterEntries }: Pal
   }
 
   const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      if (!event.repeat) store.close()
+      return
+    }
     if (event.key !== 'ArrowDown') return
     const firstId = filteredItems[0]?.id
     if (firstId === undefined) return
@@ -398,6 +412,7 @@ export function PaletteBoard({ store, sync, layout, discoverFooterEntries }: Pal
       ref={overlayRef}
       className={`${css.themed} ${css.overlay}`}
       data-theme={theme}
+      data-tone={tone}
       data-size={size}
       onKeyDown={handleOverlayKeyDown}
       onClick={(event) => {
@@ -412,8 +427,6 @@ export function PaletteBoard({ store, sync, layout, discoverFooterEntries }: Pal
         aria-label={t('paletteBoard')}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className={css.glow} />
-
         <header className={css.header}>
           <div className={css.titleRow}>
             <div className={css.brand}>
@@ -466,6 +479,22 @@ export function PaletteBoard({ store, sync, layout, discoverFooterEntries }: Pal
               >
                 <ContrastIcon size={15} />
               </button>
+              <select
+                className={css.toneSelect}
+                title={t('boardTone')}
+                aria-label={t('boardTone')}
+                value={tone}
+                onChange={(event) => {
+                  const value = event.currentTarget.value
+                  setTone(value)
+                  try { localStorage.setItem('paletteBoardTone', value) } catch { /* Session only. */ }
+                }}
+              >
+                <option value="neutral">{t('toneNeutral')}</option>
+                <option value="mist">{t('toneMist')}</option>
+                <option value="sage">{t('toneSage')}</option>
+                <option value="sand">{t('toneSand')}</option>
+              </select>
               <button type="button" className={css.registerBtn} onClick={openRegister}>
                 <PlusIcon size={12} />
                 <span>{t('registerPlugin')}</span>

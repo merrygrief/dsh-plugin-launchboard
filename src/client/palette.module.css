@@ -2,9 +2,9 @@
  * <style data-plugin> 注入）。
  *
  * 双主题经 .overlay[data-theme] 下发的 CSS 变量驱动，组件类只消费变量：
- * - fresh（默认）：笔记看板同源的清新纸感编辑风——暖白纸底、墨色文字、
+ * - fresh（默认）：笔记看板同源的清新纸感编辑风——中性纸底、墨色文字、
  *   朱红点缀、衬线字体、细规则线、小圆角；
- * - glass：原暗色玻璃拟态风——深空底、霓虹光晕、大圆角。
+ * - glass：暗色玻璃拟态风，大圆角。
  * 卡片强调色仍由 data-accent 属性独立下发（两主题共用）。
  * 侧栏 footer 入口消费 dsh 别名令牌跟随皮肤，不参与本主题体系。 */
 
@@ -16,9 +16,18 @@
 /* ── 主题变量 ────────────────────────────────────────────────── */
 
 .themed {
-  /* fresh（默认）：清新纸感 —— 全部经别名指向权威 token */
+  /* 底色仅作用于面板，不给背后的页面染色。 */
+  --pb-tone: #808080;
+  --paper: color-mix(in srgb, var(--pb-tone) 10%, white);
+  --card-bg: #fff;
+  --card-hover-bg: var(--paper);
+  --chip-bg: color-mix(in srgb, var(--pb-tone) 16%, white);
+  --chip-hover-bg: color-mix(in srgb, var(--pb-tone) 24%, white);
+  --rule: #d4d4d4;
+  --rule-soft: #e5e5e5;
+  color-scheme: light;
   --pb-font: var(--font-serif);
-  --pb-overlay-bg: rgba(246, 244, 235, 0.9);   /* palette 专属：磨砂纸叠加 */
+  --pb-overlay-bg: transparent;
   --pb-overlay-blur: blur(8px);
   --pb-board-bg: var(--paper);
   --pb-board-border: 2px solid var(--ink);
@@ -80,12 +89,12 @@
 .themed[data-theme='glass'] {
   /* glass：暗色玻璃拟态 */
   --pb-font: inherit;
-  --pb-overlay-bg: rgba(2, 6, 14, 0.78);
-  --pb-overlay-blur: blur(20px) saturate(1.2);
-  --pb-board-bg: rgba(12, 16, 23, 0.96);
+  color-scheme: dark;
+  --pb-overlay-blur: blur(20px);
+  --pb-board-bg: color-mix(in srgb, var(--pb-tone) 14%, black);
   --pb-board-border: 1px solid rgba(99, 116, 152, 0.35);
   --pb-board-radius: 24px;
-  --pb-board-shadow: 0 24px 80px rgba(2, 6, 23, 0.6), 0 0 40px rgba(59, 130, 246, 0.08);
+  --pb-board-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
   --pb-text-strong: #fff;
   --pb-text-body: #e2e8f0;
   --pb-text-muted: #7d8aa5;
@@ -120,7 +129,7 @@
   --pb-kbd-text: #cbd5e1;
   --pb-status-bg: rgba(9, 13, 20, 0.95);
   --pb-status-border: 1px solid rgba(30, 41, 59, 0.8);
-  --pb-modal-bg: #131722;
+  --pb-modal-bg: var(--pb-board-bg);
   --pb-modal-border: 1px solid rgba(51, 65, 85, 0.8);
   --pb-badge-bg: rgba(59, 130, 246, 0.15);
   --pb-badge-text: #7cb0ff;
@@ -214,19 +223,9 @@
   box-shadow: var(--pb-board-shadow);
 }
 
-.glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 160px;
-  background: linear-gradient(to bottom, rgba(37, 99, 235, 0.12), rgba(99, 102, 241, 0.05), transparent);
-  pointer-events: none;
-}
-
-.themed[data-theme='fresh'] .glow {
-  display: none;
-}
+.themed[data-tone='mist'] { --pb-tone: #368de0; }
+.themed[data-tone='sage'] { --pb-tone: #459968; }
+.themed[data-tone='sand'] { --pb-tone: #e2ad44; }
 
 /* ── 头部：品牌 / 动作 / 搜索 / 分类 ──────────────────────────── */
 
@@ -330,8 +329,21 @@
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.toneSelect {
+  height: 30px;
+  padding: 0 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  color: var(--pb-icon-btn-text);
+  background: var(--pb-icon-btn-bg);
+  border: 1px solid var(--pb-icon-btn-border);
+  border-radius: var(--pb-radius-btn);
 }
 
 .themeBtn {

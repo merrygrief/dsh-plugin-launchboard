@@ -37,6 +37,11 @@ export declare const enDict: {
     readonly launch: "Launch";
     readonly guideButtonTitle: "Integration guide — how other plugins register";
     readonly themeToggleTitle: "Switch appearance (fresh paper / dark glass)";
+    readonly boardTone: "Panel color";
+    readonly toneNeutral: "Neutral";
+    readonly toneMist: "Mist blue";
+    readonly toneSage: "Sage";
+    readonly toneSand: "Sand yellow";
     readonly paletteBoard: "Palette Board";
     readonly openPalette: "Open Palette Board (⌘K)";
     readonly modalTitle: "Register Palette Entry";
